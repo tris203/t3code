@@ -8,10 +8,11 @@ import {
   selectLoadBalancedEnvironment,
 } from "@t3tools/client-runtime/load-balancing";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { type EnvironmentId, type ModelSelection } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import { threadContextsOutsideEnvironment } from "@t3tools/shared/composerContextReferences";
 import { modelSelectionsEqual } from "@t3tools/shared/model";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, useMessages } from "gt-react-native";
 import { useEffect } from "react";
 

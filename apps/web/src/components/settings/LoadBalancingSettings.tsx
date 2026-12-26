@@ -1,5 +1,5 @@
 import { loadPreferenceForWeight } from "@t3tools/client-runtime/load-balancing";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts";
+import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

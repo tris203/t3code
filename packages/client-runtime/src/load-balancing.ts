@@ -1,13 +1,10 @@
-import {
-  type EnvironmentId,
-  type HostResourcesSnapshot,
-  type ProjectId,
-  type ProviderInstanceId,
-  resolveReportedProviderEnabled,
-  type ServerConfig,
-  type ServerProvider,
-} from "@t3tools/contracts";
-import { type AsyncResult, Atom } from "effect/reactivity";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { HostResourcesSnapshot } from "@t3tools/contracts/resourceTelemetry";
+import type { ServerConfig, ServerProvider } from "@t3tools/contracts/server";
+import { resolveReportedProviderEnabled } from "@t3tools/contracts/settings";
+import type * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentProject } from "./state/models.ts";
 import {

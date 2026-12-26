@@ -5,7 +5,7 @@ import {
   selectLoadBalancedEnvironment,
 } from "@t3tools/client-runtime/load-balancing";
 import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useContext } from "react";
 
 import { serverEnvironment } from "../state/server";
