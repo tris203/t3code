@@ -10,7 +10,7 @@ import {
 import { voiceInputBlocksSubmission } from "@t3tools/client-runtime/voice-input";
 import { modelSelectionsEqual } from "@t3tools/shared/model";
 import { msg } from "gt-i18n";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useEffect } from "react";
 
 import { m as mNow } from "../../i18n/messages.ts";
@@ -70,6 +70,7 @@ export function useNewChatAutoBalance(
   const enabled = useAtomValue(preferencesAtom, (p) => p.loadBalancingEnabled);
   const weights = useAtomValue(preferencesAtom, (p) => p.loadBalancingWeights);
   const groupingMode = useAtomValue(preferencesAtom, (p) => p.projectGroupingMode);
+  const lastModel = useAtomValue(preferencesAtom, (p) => p.lastModelSelection);
   const configs = new Map(useAtomValue(connectedConfigsAtom));
   const attachments = useDraftAttachments(
     environmentId === null ? "" : composerKey(environmentId, draft),
@@ -101,7 +102,7 @@ export function useNewChatAutoBalance(
     attachments.length === 0 &&
     mover?.submitting !== true;
   const moves = mover !== null;
-  const selectedModel = model ?? defaultNewThreadModel(config, project);
+  const selectedModel = model ?? defaultNewThreadModel(config, project, lastModel);
   const driver =
     config?.providers.find((provider) => provider.instanceId === selectedModel?.instanceId)
       ?.driver ?? null;
